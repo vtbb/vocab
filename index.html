@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="th" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triam Udom Vocab Flashcards (ธีธัช 1149 — ครบทั้ง 41 หมวด)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Thai -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Thai', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 3D Flip Card Animation */
+    .perspective {
+      perspective: 1200px;
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #475569;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Hidden File Input for Import .txt -->
+  <input type="file" id="txtFileInput" accept=".txt,text/plain" class="hidden" />
+
+  <!-- Header -->
+  <header class="bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-600 to-rose-700 text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+          TU
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-tight">
+            1149 ท่องศัพท์สอบเตรียมฯ
+          </h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+            อ.ธีรัช สุเมธสวัสดิ์ • ครบ 41 หมวด (A–AO) • แผน 6 ช่วง
+          </p>
+        </div>
+      </div>
+
+      <!-- Toolbar Buttons -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button
+          id="btnImport"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition active:scale-95"
+          title="นำเข้าไฟล์ .txt เพื่อเพิ่มหรืออัปเดตคำศัพท์"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span class="hidden sm:inline">Import .txt</span>
+        </button>
+
+        <button
+          id="btnShuffle"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition active:scale-95"
+          title="สุ่มลำดับการ์ด"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5" />
+          </svg>
+          <span class="hidden sm:inline">สุ่มการ์ด</span>
+        </button>
+
+        <button
+          id="btnTheme"
+          type="button"
+          class="inline-flex items-center justify-center p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 transition active:scale-95"
+          title="สลับโหมดมืด / สว่าง"
+          aria-label="Toggle Dark Mode"
+        >
+          <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <button
+          id="btnResetModal"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/50 dark:hover:bg-rose-900/60 text-rose-700 dark:text-rose-300 transition active:scale-95"
+          title="รีเซ็ตความคืบหน้า"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">รีเซ็ต</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-semibold shadow-lg transition-all"></div>
+
+  <!-- Main Content -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col gap-4 sm:gap-5">
+
+    <!-- Filters & Progress Panel -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-3.5">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <!-- Phase / Category Selector -->
+        <div class="md:col-span-7">
+          <label for="deckSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+            ช่วงเวลา (Phase 1–6) หรือหมวดหมู่ย่อย (A–AO)
+          </label>
+          <select
+            id="deckSelect"
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500 transition"
+          >
+            <option value="ALL">📚 ทั้งหมดทุกหมวด (All 41 Categories: A–AO)</option>
+            <optgroup label="แผนการอ่าน 6 ช่วง (Study Phases)">
+              <option value="PHASE_1" selected>🔥 ช่วงที่ 1 (หยุดปีใหม่): AG, AO, AN</option>
+              <option value="PHASE_2">ช่วงที่ 2 (สัปดาห์แรก ม.ค.): A, B, C, F</option>
+              <option value="PHASE_3">ช่วงที่ 3 (กลาง ม.ค.): D, E, K, AH, AI, T</option>
+              <option value="PHASE_4">ช่วงที่ 4 (ปลาย ม.ค. ครึ่งแรก): G, H, I, J, M, AJ, W, X</option>
+              <option value="PHASE_5">ช่วงที่ 5 (ปลาย ม.ค. เก็บตก): L, N, O, P, Q, R, S, U, V, Y, Z, AA–AF, AK–AM</option>
+              <option value="PHASE_6">🌿 ช่วงที่ 6 (ทบทวน ก.พ.): เฉพาะคำที่กด “ยังไม่แม่น” ทุกหมวด</option>
+            </optgroup>
+            <optgroup id="catOptGroup" label="แยกตามหมวดหมู่ย่อย (A–AO)">
+              <!-- Populated dynamically by JS -->
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Status Filter -->
+        <div class="md:col-span-5">
+          <label for="statusSelect" class="block text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">
+            กรองตามสถานะการจำ
+          </label>
+          <select
+            id="statusSelect"
+            class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-pink-500 transition"
+          >
+            <option value="ALL">ทั้งหมด (All Status)</option>
+            <option value="new">ยังไม่เคยเปิด (New / Unseen)</option>
+            <option value="review">ยังไม่แม่น (Needs Review)</option>
+            <option value="mastered">จำได้แล้ว (Mastered)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Progress Bar & Stats -->
+      <div class="pt-1">
+        <div class="flex flex-wrap items-center justify-between text-xs font-medium text-slate-600 dark:text-slate-400 mb-1.5 gap-2">
+          <div class="flex flex-wrap items-center gap-3 sm:gap-4">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              จำได้แล้ว: <strong id="statMastered" class="text-slate-900 dark:text-white">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+              ยังไม่แม่น: <strong id="statReview" class="text-slate-900 dark:text-white">0</strong>
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>
+              ยังไม่เคยเปิด: <strong id="statNew" class="text-slate-900 dark:text-white">0</strong>
+            </span>
+            <span class="text-slate-500 dark:text-slate-400">
+              ทั้งหมด: <strong id="statTotal" class="text-slate-900 dark:text-white">0</strong>
+            </span>
+          </div>
+          <span id="statPercent" class="text-emerald-600 dark:text-emerald-400 font-bold">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden flex">
+          <div id="barMastered" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%"></div>
+          <div id="barReview" class="bg-amber-400 h-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flashcard Stage -->
+    <section class="flex-1 flex flex-col items-center justify-center gap-4">
+      <!-- Empty State -->
+      <div
+        id="emptyState"
+        class="hidden w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 p-10 text-center shadow-sm"
+      >
+        <div class="text-4xl mb-3">🎯</div>
+        <h2 class="text-lg font-bold text-slate-800 dark:text-white mb-1">ไม่มีการ์ดที่ตรงกับตัวกรองในขณะนี้</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">
+          ลองเปลี่ยนสถานะเป็น “ทั้งหมด” หรือเลือกหมวดหมู่/ช่วงการอ่านอื่นได้เลยครับ
+        </p>
+        <button
+          id="btnResetFilters"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-pink-600 hover:bg-pink-700 text-white font-semibold text-sm transition active:scale-95"
+        >
+          แสดงการ์ดทั้งหมดในหมวดนี้
+        </button>
+      </div>
+
+      <!-- 3D Card Container -->
+      <div id="cardStage" class="w-full max-w-2xl flex flex-col gap-4">
+        <div class="flex items-center justify-between px-1 text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span id="cardCounter">การ์ดที่ 1 / 1</span>
+          <span id="cardStatusBadge" class="px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold">ใหม่</span>
+        </div>
+
+        <div class="perspective w-full h-72 sm:h-80 select-none">
+          <div id="flashcard" class="card-inner rounded-3xl shadow-lg" role="button" tabindex="0" aria-label="แตะเพื่อพลิกการ์ด">
+            <!-- Front Face -->
+            <div class="card-face bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-3xl p-6 sm:p-8">
+              <div class="flex items-center justify-between gap-2">
+                <span id="frontCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-pink-50 dark:bg-pink-950/60 text-pink-700 dark:text-pink-300 border border-pink-100 dark:border-pink-900/50 truncate">
+                  หมวด AG
+                </span>
+                <span id="frontPos" class="px-2.5 py-1 rounded-lg text-xs font-bold uppercase tracking-wide bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+                  n
+                </span>
+              </div>
+
+              <div class="flex-1 flex flex-col items-center justify-center text-center px-2 overflow-y-auto">
+                <h2 id="frontWord" class="text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-snug break-words">
+                  Loading...
+                </h2>
+              </div>
+
+              <div class="flex items-center justify-center text-xs text-slate-400 dark:text-slate-500 gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                </svg>
+                แตะที่การ์ด หรือกด Spacebar เพื่อดูคำแปล
+              </div>
+            </div>
+
+            <!-- Back Face -->
+            <div class="card-face card-back bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-700">
+              <div class="flex items-center justify-between gap-2">
+                <span id="backCategory" class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-pink-200 border border-white/10 truncate">
+                  หมวด AG
+                </span>
+                <span id="backWordMini" class="text-xs sm:text-sm font-medium text-slate-300 truncate max-w-[55%]">
+                  Word
+                </span>
+              </div>
+
+              <div class="flex-1 flex flex-col items-center justify-center text-center px-2 gap-3 overflow-y-auto">
+                <p id="backMeaning" class="text-lg sm:text-2xl font-bold text-white leading-relaxed">
+                  ความหมาย
+                </p>
+                <div id="backNoteBox" class="hidden w-full max-w-md bg-white/10 rounded-xl px-4 py-2 text-xs sm:text-sm text-slate-200 border border-white/10">
+                  <span id="backNote"></span>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-center text-xs text-slate-400">
+                กด 1 = ยังไม่แม่น • กด 2 = จำได้แล้ว
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Recall Rating Controls -->
+        <div class="grid grid-cols-2 gap-3 sm:gap-4 mt-1">
+          <button
+            id="btnRateReview"
+            type="button"
+            class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 dark:hover:bg-amber-900/60 active:scale-[0.98] text-amber-800 dark:text-amber-300 border-2 border-amber-300 dark:border-amber-700 font-bold text-sm sm:text-base transition shadow-sm"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            ยังไม่แม่น (1)
+          </button>
+          <button
+            id="btnRateMastered"
+            type="button"
+            class="flex items-center justify-center gap-2 py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white border-2 border-emerald-600 font-bold text-sm sm:text-base transition shadow-sm"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            จำได้แล้ว (2)
+          </button>
+        </div>
+
+        <!-- Navigation Controls -->
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <button
+            id="btnPrev"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition active:scale-95 shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+            ก่อนหน้า
+          </button>
+
+          <button
+            id="btnFlip"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-900 dark:hover:bg-slate-600 text-white font-semibold text-sm transition active:scale-95 shadow-sm"
+          >
+            พลิกการ์ด
+          </button>
+
+          <button
+            id="btnNext"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-sm transition active:scale-95 shadow-sm"
+          >
+            ถัดไป
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Keyboard Legend -->
+        <div class="hidden sm:flex items-center justify-center flex-wrap gap-3 text-[11px] text-slate-400 dark:text-slate-500 pt-1">
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-slate-600 dark:text-slate-300">Space</kbd> พลิกการ์ด</span>
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-slate-600 dark:text-slate-300">←</kbd> / <kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-slate-600 dark:text-slate-300">→</kbd> เปลี่ยนการ์ด</span>
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-slate-600 dark:text-slate-300">1</kbd> ยังไม่แม่น</span>
+          <span><kbd class="px-1.5 py-0.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded font-mono text-slate-600 dark:text-slate-300">2</kbd> จำได้แล้ว</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 dark:border-slate-700">
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">รีเซ็ตความคืบหน้าทั้งหมด?</h3>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">
+        สถานะ “จำได้แล้ว” และ “ยังไม่แม่น” ทั้งหมดที่บันทึกไว้ในเครื่องนี้จะถูกล้างออก คุณต้องการดำเนินการต่อหรือไม่?
+      </p>
+      <div class="flex items-center justify-end gap-2.5">
+        <button
+          id="btnCancelReset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition"
+        >
+          ยกเลิก
+        </button>
+        <button
+          id="btnConfirmReset"
+          type="button"
+          class="px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition"
+        >
+          ยืนยันการรีเซ็ต
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Raw Embedded Vocabulary Source (Complete A–AO from ธีธัช 1149 จัดกลุ่ม.txt) -->
+  <script id="rawVocabData" type="text/plain">
+## หมวด A: ความรู้สึกและอารมณ์ (Feelings & Emotions)
+fascination (n) ความหลงใหล คลั่งไคล้
+obsession (n) ความหมกมุ่น
+irresistible (adj) เกินต้าน ยั่วยวน เย้ายวนเกินห้ามใจ
+nostalgia (n) อารมณ์คิดถึงอดีต
+nostalgic (adj) มีอารมณ์คิดถึงอดีต
+consternation (n) ความกังวล ความกระวนกระวายใจ
+apprehensive (adj) กังวล ประหม่า
+sympathy (n) ความเข้าใจอกเข้าใจใจความรู้สึกคนอื่น
+sympathetic (adj) เข้าใจความรู้สึกคนอื่น
+empathy (n) การร่วมรู้สึกไปกับผู้อื่น
+empathic (adj) รู้สึกร่วมไปกับผู้อื่น
+compassion (n) ความเมตตา ความปรานี = mercy
+compassionate (adj) มีความเมตตาปรานี
+affection (n) ความรัก
+affectionate (adj) ที่เป็นการแสดงความรัก
+loved one (n) คนที่เรารัก (แฟน พ่อแม่ ญาติ ฯลฯ)
+intimacy (n) ความใกล้ชิดสนิทสนม ความชิดเชื้อ
+intimate (adj) ใกล้ชิด
+moved (adj) สะเทือนใจ สะเทือนอารมณ์
+contented (adj) พึงพอใจ
+heartfelt (adj) ด้วยความจริงใจ
+outrage (n) ความโกรธเกรี้ยว
+desperate (adj) หมดหวัง สิ้นหวัง
+miserable (adj) ทุกข์ทรมาน
+depression (n) โรคซึมเศร้า ภาวะซึมเศร้า
+depressive, depressing (adj) ทำให้หดหู่ ซึมเศร้า
+depressed (adj) เศร้าหมอง หดหู่ ซึมเศร้า
+speechless (adj) พูดไม่ออก อึ้ง
+
+## หมวด B: ความคิดและการรับรู้ (Thought & Perception)
+awareness (n) ความตระหนักรู้
+contemplate (v) สะท้อนคิดใคร่ครวญ
+perception (n) การรับรู้
+perceive (v) รับรู้
+perceptive (adj) เกี่ยวกับการรับรู้
+perceptible (adj) ที่สามารถรับรู้ได้
+imperceptible (adj) ไม่สามารถรับรู้ได้
+comprehend (v) เข้าใจ
+comprehension (n) ความเข้าใจ
+comprehensible (adj) เป็นที่เข้าใจได้
+intention (n) ความตั้งใจ
+intentional (adj) โดยเจตนา = deliberate (adj)
+intentionally (adv) โดยเจตนา = by design, on purpose, purposefully, deliberately
+resolution (n) ปณิธาน ความตั้งใจ ความละเอียดของภาพ
+resolute (adj) แน่วแน่ มุ่งมั่นตั้งใจ
+irresolute (adj) ลังเลใจ
+indecisive (adj) ลังเลใจ ตัดสินใจไม่ได้ | Syn. reluctant, hesitant, irresolute
+determined (adj) มุ่งมั่นตั้งใจ เด็ดเดี่ยว
+determine (v) กำหนด
+determination (n) ความมุ่งมั่นตั้งใจ การกำหนด
+aspiration (n) ความทะเยอทะยาน
+gut feeling (n) สัญชาตญาณ = instinct, intuition
+hunch (n) ลางสังหรณ์
+profound (adj) อย่างมาก อย่างยิ่ง อย่างลึกซึ้ง
+thought-provoking (adj) กระตุ้นความคิด ท้าทายความคิด
+myth (n) ความเชื่อ-ความเข้าใจที่ผิด
+superstition (n) ความเชื่อเรื่องเหนือธรรมชาติ
+
+## หมวด C: การสื่อสารและการแสดงออก (Communication & Expression)
+exaggerate (v) พูดเกินจริง
+emphasize (v) เน้นย้ำ
+ambiguous (adj) กำกวม ตีความได้หลายความหมาย
+ambiguity (n) ความกำกวม สองแง่สองง่าม
+straightforward (adj) ตรงไปตรงมา ไม่อ้อมค้อม
+blunt (adj) ตรงไปตรงมาแบบทื่อๆ มะนาวไม่มีน้ำ
+denounce (v) ตำหนิ ประณาม = condemn, censure
+compliment (n/v) คำชม, ชม
+commend (v) ชม
+commendable (adj) น่ายกย่องชมเชย
+insult (v) ดูถูก
+ridicule (v) หัวเราะเยาะ
+ridiculous (adj) ตลก น่าขบขัน
+hilarious (adj) ขำมาก ขำเวอร์
+satire (n) งานเขียนแนวตลกเสียดสี
+satirical (adj) ตลกเสียดสี
+anecdote (n) เกร็ดเรื่องเล่า เรื่องเล่าขำขัน
+commentary (n) การแสดงความคิดเห็น บทแสดงความคิดเห็น
+critic (n) บทวิจารณ์ นักวิจารณ์
+critical (adj) วิกฤต สำคัญ ที่เป็นการวิพากษ์วิจารณ์
+proclaim (v) ประกาศ = announce, declare
+disclose (v) เปิดเผย = reveal, uncover, expose, unveil
+acknowledge (v) ยอมรับ
+acknowledgement (n) การยอมรับ กิตติกรรมประกาศ
+reiterate (v) กล่าวซ้ำอีกครั้ง
+justify (v) ให้เหตุผล
+convince (v) โน้มน้าวใจ
+convincing (adj) น่าเชื่อถือ
+convinced (adj) รู้สึกคล้อยตาม
+
+## หมวด D: กฎหมายและความยุติธรรม (Law & Justice)
+conflict of interest (n) การขัดแย้งของผลประโยชน์
+persecution (n) การตามรังควาญ-กลั่นแกล้ง
+prosecution (n) การฟ้องร้องดำเนินคดีอาญา
+verdict (n) คำพิพากษาของศาล
+punishment (n) การลงโทษ
+penalty (n) บทลงโทษ
+capital punishment (n) โทษประหารชีวิต = death sentence
+charge (n/v) ข้อหา, ตั้งข้อหา (charge someone with + ข้อหา)
+accuse someone of (v) กล่าวหา (+ สิ่งที่ทำผิด)
+arrest (v) จับกุม = seize, capture, apprehend
+offend (v) ละเมิด
+offence/offense (n) การละเมิด
+No offense. / Don't be offended. (idm) อย่าว่าอย่างนั้นอย่างนี้นะ อย่าหาว่าเป็นการล่วงเกินเลยนะ
+legal (adj) ถูกกฎหมาย = lawful
+illegal (adj) ผิดกฎหมาย = unlawful
+arson (n) การวางเพลิง
+arsonist (n) มือวางเพลิง
+fraud (n) การฉ้อโกง
+fraudulent (adj) ที่เป็นการฉ้อโกง มีพฤติกรรมฉ้อโกง
+bribe (v/n) ติดสินบน, สินบน
+bribery (n) การให้สินบน
+testify (v) ให้การเป็นพยาน
+
+## หมวด E: การเมืองและการปกครอง (Politics & Government)
+opposition (n) การต่อต้าน การคัดค้าน ฝ่ายค้าน
+representative (n) ตัวแทน ผู้แทน
+House of Representatives (n) สภาผู้แทนราษฎร
+referendum (n) การลงประชามติ
+advocate (v/n) สนับสนุน ส่งเสริม ขับเคลื่อน, นักขับเคลื่อน
+advocacy (n) การขับเคลื่อน = activism
+endorse (v) ส่งเสริม สนับสนุน โปรดเกล้าฯ (king)
+preside over (phrv) เป็นประธาน = chair
+reform (n) การปฏิรูป
+abolish (v) ล้มล้าง
+abolition (n) การล้มล้าง
+mainstream (adj) กระแสหลัก
+anarchy (n) อนาธิปไตย
+
+## หมวด F: บุคคลและบุคลิกภาพ (People & Personality)
+mastermind (n) คนที่วางแผนงานทุกอย่าง
+considerate (adj) นึกถึงความรู้สึกคนอื่น | Ant. inconsiderate
+impartial (adj) เป็นกลาง ปราศจากอคติ
+humble (adj) ถ่อมตัว ไม่โอ้อวด = modest
+celebrated (adj) มีชื่อเสียง
+celebrity (n) บุคคลดัง คนที่มีชื่อเสียง
+infamous (adj) มีชื่อเสียงในเรื่องเลวร้าย ในเรื่องลบ
+notorious (adj) อื้อฉาว ชื่อเสียงแย่ แต่ไม่เท่า infamous
+distinguished (adj) โดดเด่น = remarkable, prominent
+eccentric (adj) แปลกประหลาด = weird, peculiar
+enthusiastic (adj) กระตือรือร้น กรี๊ดจัด
+enthusiasm (n) ความกระตือรือร้น
+enthusiast (n) คนที่ชอบในบางสิ่งมากๆ
+indifferent (adj) ไม่สนใจ ไม่ใส่ใจ
+demanding (adj) จู้จี้ เป็นคนเยอะ = difficult
+aggressive (adj) ก้าวร้าวรุนแรง
+assertive (adj) กล้าพูด กล้าแสดงความเห็น
+domineering (adj) ชอบควบคุมคนอื่น = manipulative
+manipulative (adj) มีนิสัยชอบชักใยคนอื่น
+spineless (adj) ขี้ขลาด = chicken, coward, faint-hearted
+snobbish (adj) หยิ่งยโส คิดว่าตัวเองเริ่ด
+snob (n) คนที่เย่อหยิ่ง สำคัญตัว
+narcissistic (adj) หลงตัวเอง
+narcissism (n) การหลงตัวเอง โรคหลงตัวเอง
+charisma (n) เสน่ห์
+charismatic (adj) มีเสน่ห์
+likable (adj) มีเสน่ห์ เป็นที่รัก | Syn. amiable, appealing, charming
+amiable (adj) เป็นมิตร น่าพึงใจ (ใช้อธิบายลักษณะของคน)
+amicable (adj) เป็นมิตร เป็นไปได้ดี (ใช้อธิบายสิ่งที่ไม่ใช่คน)
+tactful (adj) มีมารยาท = considerate, discreet, thoughtful
+resourceful (adj) มีปฏิภาณไหวพริบดี
+sophisticated (adj) ซับซ้อน เจนโลก
+childish (adj) มีนิสัยเหมือนเด็ก ทำตัวเป็นเด็ก
+childlike (adj) หน้าตาเหมือนเด็ก
+mature (adj) โตเป็นผู้ใหญ่ มีวุฒิภาวะ
+maturity (n) ความมีวุฒิภาวะ ความเป็นผู้ใหญ่
+immature (adj) ไม่โต เป็นเด็ก ไม่มีวุฒิภาวะ
+premature (adj) ก่อนกำหนด ก่อนวัยอันควร
+
+## หมวด G: สุขภาพและการแพทย์ (Health & Medicine)
+physician (n) แพทย์
+prescription (n) ใบสั่งยาจากแพทย์
+antidote (n/adj) ยาแก้พิษ
+intoxicated (adj) เมา = drunk
+insomnia (n) โรคนอนไม่หลับ
+insomniac (n) คนที่เป็นโรคนอนไม่หลับ
+disorder (n) โรค ความผิดปกติ = ailment, illness, malady
+chronic (adj) เรื้อรัง
+fatigue (n) อาการเหนื่อยสะสม
+constipation (n) อาการท้องผูก
+addiction (n) การเสพติด
+addicted (adj) เสพติด (+ to)
+addict (n) คนที่เสพติด
+addictive (adj) ทำให้ติด-เสพติด
+immunity (n) ภูมิคุ้มกัน (ทางร่างกายและทางกฎหมาย)
+handicapped (adj) พิการ = disabled, crippled
+disability (n) ความพิการ
+disable (v) ทำให้ใช้งานไม่ได้ ปิดการใช้งาน
+hospitalize (v) รับเข้ารักษาในโรงพยาบาล = admit
+hospitalization (n) การรับเข้ารักษาในโรงพยาบาล
+heart arrest (n) ภาวะหัวใจหยุดเต้นเฉียบพลัน
+operation (n) ปฏิบัติการ การผ่าตัด
+passive smoking (n) การได้รับควันบุหรี่จากคนอื่นที่สูบ
+sleep deprivation (n) การนอนไม่พอ ขาดการพักผ่อน
+deprivation (n) การขาดแคลน
+malnutrition (n) ภาวะทุพโภชนาการ
+nutrition (n) โภชนาการ
+under the influence (idm) ฤทธิ์แอลกอฮอล์
+pulse (n) ชีพจร
+
+## หมวด H: ปริมาณและระดับ (Quantity & Degree)
+considerable (adj) มากมาย ท่วมท้น = overwhelming
+tremendous (adj) ยิ่งใหญ่ มากมาย มโหฬาร
+abound (v) มากมาย อุดมสมบูรณ์ | Syn. flourish, proliferate, swarm, swell, teem, thrive
+abundant (adj) อุดมสมบูรณ์ มากมาย | Syn. plentiful, bountiful, teeming
+fruitful (adj) อุดมสมบูรณ์ มีผลผลิตดี
+productive (adj) อุดมสมบูรณ์ ทำงานได้เยอะ
+productivity (n) กำลังการผลิต
+diminish (v) ลด = lessen, decline, dwindle, plummet, plunge
+lesser (adj) มีความสำคัญน้อยกว่า
+fraction (n) เศษส่วน
+adequate (adj) เพียงพอ = sufficient, ample
+deficiency (n) การบกพร่อง ความขาดแคลน
+necessity (n) ความจำเป็น สิ่งที่จำเป็น
+
+## หมวด I: ความสำคัญและคุณค่า (Importance & Value)
+indispensable (adj) สำคัญ ต้องมี ไม่สามารถตัดออกได้
+priceless (adj) มีค่ามาก ประเมินค่าไม่ได้ = invaluable
+crucial (adj) สำคัญมาก = vital, essential, key, substantial
+significant (adj) สำคัญ
+paramount (adj) สำคัญยิ่ง
+trivial (adj) เล็กน้อย ไม่สำคัญ
+profound (adj) ลึกซึ้ง
+exceptional (adj) วิเศษ ที่เป็นข้อยกเว้น
+promising (adj) มีทีท่าว่าจะให้ผลลัพธ์ดี
+potential (n/adj) ความสามารถ ศักยภาพ, มีโอกาสเป็นไปได้ในอนาคต
+prospect (n) โอกาสในอนาคต
+prospective (adj) เป็นไปได้ในอนาคต
+
+## หมวด J: การเปลี่ยนแปลงและการพัฒนา (Change & Development)
+vary (v) ผันแปร แตกต่างหลากหลาย
+alter (v) เปลี่ยน = shift, reform, transform, modify
+alteration (n) การเปลี่ยนแปลง
+alternate (v) สลับ = take turns
+alternative (n/adj) ตัวเลือก ทางเลือก, ที่เป็นทางเลือก
+transform (v) เปลี่ยนแปลง
+transformation (n) การเปลี่ยนแปลง
+transformer (n) หม้อแปลง
+modify (v) แก้ไข ปรับเปลี่ยน
+amend (v) แก้ไข เปลี่ยนแปลง
+amendment (n) การแก้ไข
+convert (v) เปลี่ยน แปลง
+diversify (v) ทำให้หลากหลาย
+fluctuate (v) ผันผวน
+
+## หมวด K: สังคมและสิ่งแวดล้อม (Society & Environment)
+scandal (n) เรื่องฉาว ข่าวฉาว
+rumor (n) ข่าวลือ = hearsay, scuttlebutt
+chaos (n) ความวุ่นวาย สับสนอลหม่าน
+catastrophe (n) ภัยพิบัติ หายนะ = disaster, calamity
+landslide (n) ดินถล่ม การชนะอย่างถล่มทลาย
+influx (n) การหลั่งไหลเข้ามา
+pervasive (adj) แพร่หลาย | Syn. prevailing, prevalent, commonplace, widespread
+contaminate (v) ทำให้ปนเปื้อน = adulterate, stain, pollute
+inundate (v) น้ำท่วม = flood, deluge
+collapse (n/v) การพังทลาย การล่มสลาย, พังลงมา ล้มลง
+refugee (n) ผู้ลี้ภัย
+immigration (n) การอพยพ
+racism (n) การเหยียดผิว
+racist (adj/n) เหยียดผิว, คนที่เหยียดผิว
+racial (adj) เกี่ยวกับเชื้อชาติ สีผิว
+melting pot (n) ประเทศที่คนหลากเชื้อชาติอยู่รวมกัน
+ancestor (n) บรรพบุรุษ
+cultivate (v) เพาะปลูก
+harvest (v) เก็บเกี่ยว
+irrigation (n) การชลประทาน
+atmosphere (n) สิ่งแวดล้อม บรรยากาศ | Syn. surroundings, circumstance, environment
+
+## หมวด L: ธุรกิจและการเงิน (Business & Finance)
+embrace (v/n) โอบกอด โอบรับ ตอบรับ, การโอบกอด
+broke (adj) ถังแตก เงินแห้ง ไม่มีเงินแล้ว
+commodity (n) สินค้า
+commercial (n/adj) โฆษณา = advertisement, ที่เป็นการค้า
+profitable (adj) ทำกำไรได้ดี = lucrative
+incentive (n) เบี้ยขยัน สิ่งล่อใจ
+plant (n) โรงงานขนาดใหญ่
+firm (n) บริษัท = company, corporation
+manufacture (n/v) การผลิต, ผลิต
+manufacturer (n) ผู้ผลิต
+produce (n) ผลิตภัณฑ์-ผลผลิตทางการเกษตร
+inventory (n) บัญชีรายการ
+auction (n/v) การประมูล, ประมูล
+bargain (n/v) ของลดราคา การเจรจาตกลง, ต่อรองผลประโยชน์
+affordable (adj) สามารถซื้อได้ ราคาไม่แพง
+interest (n) ประโยชน์ ดอกเบี้ย
+installment (n) การแบ่งชำระ-การผ่อนชำระเป็นงวดๆ
+compensation (n) ค่าตอบแทน ค่าชดเชย
+deposit (n) เงินฝาก เงินประกัน
+allowance (n) ค่าขนม เบี้ยเลี้ยง
+inflation (n) ภาวะเงินเฟ้อ | Ant. deflation (ภาวะเงินฝืด)
+recession (n) ภาวะเศรษฐกิจถดถอย
+
+## หมวด M: สถิติและตัวเลข (Statistics & Numbers)
+incidence (n) อัตรา สถิติ ตัวเลข
+death rate (n) อัตราการตาย
+unemployment (n) การว่างงาน
+productivity (n) กำลังการผลิต
+produce (n) ผลิตภัณฑ์-ผลผลิตทางการเกษตร
+respectively (adv) ตามลำดับ
+
+## หมวด N: สื่อและบันเทิง (Media & Entertainment)
+blockbuster (n) ภาพยนตร์ หนัง นิยายที่โด่งดังมากๆ
+motion picture (n) ภาพยนตร์
+news coverage (n) การรายงานข่าว
+cover (v) รายงาน = report
+audience (n) ผู้ชมการนำเสนอ ภาพยนตร์ ดนตรี
+spectator (n) ผู้ชมกีฬา
+legend (n) ตำนาน บุคคลที่เป็นตำนาน
+legendary (adj) เป็นตำนาน
+standing ovation (n) การยืนปรบมือให้เป็นเวลานาน
+
+## หมวด O: การอ่านและการเขียน (Reading & Writing)
+legible (adj) ลายมืออ่านออก | Ant. illegible
+readable (adj) ลายมืออ่านง่าย (งานเขียน)อ่านสนุก
+unreadable (adj) ลายมืออ่านยาก (งานเขียน)ไม่สนุก
+literacy (n) การรู้หนังสือ การอ่านออกเขียนได้
+illiteracy (n) การอ่านไม่ออกเขียนไม่ได้ ไม่มีการศึกษา
+literate (adj) อ่านออกเขียนได้ | Ant. illiterate
+media literacy (n) การรู้เท่าทันสื่อ
+literature (n) วรรณกรรม วรรณคดี
+literary (adj) เกี่ยวกับวรรณกรรม วรรณคดี
+fiction (n) เรื่องแต่ง (นวนิยาย เรื่องสั้น ฯลฯ)
+biography (n) ชีวประวัติ (งานเขียนประวัติของบุคคลอื่น)
+autobiography (n) อัตชีวประวัติ (เจ้าของประวัติเขียนเอง)
+memoir (n) บันทึกความทรงจำ
+preface (n) คำนำ
+compose (v) ประพันธ์
+composition (n) งานประพันธ์
+composer (n) นักประพันธ์
+stationery (n) เครื่องเขียน
+
+## หมวด P: ศิลปะและความงาม (Art & Aesthetics)
+picturesque (adj) งดงามราวภาพวาด
+majestic (adj) ยิ่งใหญ่อลังการ (โดยมากใช้กับทิวทัศน์)
+spectacular (adj) น่าตื่นตาตื่นใจ อลังการงานสร้าง
+arty (adj) หัวศิลปะ สนใจศิลปะ
+
+## หมวด Q: การเดินทางและสถานที่ (Travel & Places)
+aircraft (n) เครื่องบิน (plural ใช้รูปเดิม)
+incident (n) เหตุการณ์ที่ไม่ดี (ไม่อยากให้เกิดขึ้น)
+accessible (adj) เข้าถึงได้ (สถานที่) เป็นมิตร | Ant. inaccessible
+aisle (n) ทางเดินแคบๆ เช่นบนเครื่องบิน ในโบสถ์
+aisle seat (n) ที่นั่งริมทางเดินบนเครื่องบิน
+flight attendant (n) พนักงานต้อนรับบนเครื่องบิน = cabin crew, air hostess, steward, stewardess
+aboard (adv) อยู่บนรถไฟ เรือ เครื่องบิน = on board
+abroad (adv) ต่างประเทศ
+departure (n) ขาออก (สนามบิน) การออกไป การเสียชีวิต
+depart (v) ออกไป เสียชีวิต
+amenity (n) สิ่งอำนวยความสะดวก
+amenity kit (n) แพคเกจของที่แจกบนเครื่องบิน/โรงแรม
+touristy (adj) นักท่องเที่ยวเยอะ (แมสแล้ว)
+corridor (n) โถงทางเดินในอาคาร
+neighboring (adj) อยู่ติดกัน = adjacent, adjoining
+Nothing to Declare (idm) ไม่มีสิ่งของต้องสำแดง (ป้ายที่สนามบิน)
+
+## หมวด R: การตรวจสอบและประเมิน (Examination & Assessment)
+inspect (v) ตรวจสอบ = scrutinize, probe into, look into
+assessment (n) การประเมิน
+assess (v) ประเมิน
+eligible (adj) มีคุณสมบัติครบถ้วนตามเกณฑ์
+ineligible (adj) คุณสมบัติไม่เพียงพอ ไม่ครบถ้วน
+comprehensive (adj) ทั้งหมด ครอบคลุม
+
+## หมวด S: ความสัมพันธ์และการเชื่อมโยง (Relationships & Connections)
+associated (adj) เกี่ยวข้องกับ สัมพันธ์กับ
+be associated with (phrv) เกี่ยวข้อง สัมพันธ์ = be concerned with, be related to, be involved in
+association (n) ความเกี่ยวข้อง สมาคม
+relevant (adj) เชื่อมโยง สัมพันธ์ | Ant. irrelevant
+relatable (adj) สามารถเชื่อมโยงได้ มีประสบการณ์ร่วม
+consistent (adj) สม่ำเสมอ คงเส้นคงวา | Ant. inconsistent
+consist of (phrv) ประกอบด้วย | Syn. be made up of, be composed of
+correlate (v) มีความสัมพันธ์กัน
+equivalent (adj/n) เทียบเท่า, สิ่งที่เทียบเท่ากัน แทนกันได้
+identical (adj) เหมือนกัน = homogeneous
+distinguish (v) แยกความแตกต่าง = differentiate, tell apart
+distinction (n) ความแตกต่าง ความโดดเด่น
+distinctive (adj) โดดเด่น
+inherent (adj) มีลักษณะเช่นนั้นตามธรรมชาติ
+
+## หมวด T: ความขัดแย้งและการต่อสู้ (Conflict & Struggle)
+confront (v) เผชิญหน้า
+confrontation (n) การเผชิญหน้า
+confrontational (adj) ชอบการเผชิญหน้า
+encounter (v/n) ประสบ พบ เจอ
+obstacle (n) อุปสรรค = hindrance, hurdle, impediment
+opposition (n) การต่อต้าน การคัดค้าน ฝ่ายค้าน
+hostile (adj) ไม่เป็นมิตร เป็นปฏิปักษ์
+hostility (n) ความไม่เป็นมิตร
+invade (v) บุกรุก = intrude, trespass, encroach
+invasion (n) การบุกรุก
+invasive (adj) ที่เป็นการบุกรุก-ล่วงล้ำ
+invader (n) ผู้บุกรุก
+strike (n) การโจมตี การหยุดงานประท้วง
+surrender (v) ยอมแพ้
+defeat (n/v) ความพ่ายแพ้ (+in) การเอาชนะ (+of), เอาชนะ = win, overcome
+defeated (adj) พ่ายแพ้
+warfare (n) การทำสงคราม
+assassination (n) การลอบสังหาร
+assassinate (v) ลอบสังหาร
+treacherous (adj) ทรยศ หลอกลวง (ทะเล อากาศ อารมณ์)
+
+## หมวด U: การป้องกันและการคุ้มครอง (Protection & Defense)
+defend (v) ปกป้องความเห็นหรือจุดยืนของตัวเอง
+immunity (n) ภูมิคุ้มกัน (ทางร่างกายและทางกฎหมาย)
+safeguard (v) ปกป้อง คุ้มครอง
+safe and sound (adj) ปลอดภัย
+
+## หมวด V: เวลาและระยะเวลา (Time & Duration)
+for good (idm) ตลอดกาล
+eventually (adv) ท้ายที่สุด = ultimately, at last, finally
+in advance (idm) ล่วงหน้า = beforehand, ahead of time
+punctually (adv) ตรงเวลา = on time, on the dot
+duration (n) ระยะเวลา ความยาว
+lengthy (adj) ยืดยาว (น่าเบื่อ)
+prolong (v) ยืดเวลาออกไป
+extension (n) การต่อขยาย การต่อเติม
+extensive (adj) แผ่ขยาย ยาว กว้าง
+extend (v) ยืดออก
+expansion (n) การขยายออกเป็นวงกว้าง
+expansive (adj) แผ่ขยายออกเป็นวงกว้าง
+expand (v) แผ่ขยาย
+precede (v) เกิดขึ้นก่อน
+precedent (n) บรรทัดฐาน สิ่งที่มีมาก่อน
+unprecedented (adj) ไม่เคยเกิดขึ้นมาก่อน
+contemporary (adj) ร่วมสมัย
+simultaneous (adj) พร้อมกัน
+
+## หมวด W: การคาดการณ์และอนาคต (Prediction & Future)
+anticipate (v) คาดการณ์ คาดหวัง
+forecast (n/v) การพยากรณ์, พยากรณ์
+predictable (adj) สามารถทำนายได้ = foreseeable
+unpredictable (adj) ไม่สามารถทำนายได้ = unforeseeable
+hypothesis (n) สมมติฐาน = assumption
+tentative (adj) ยังไม่แน่นอน ยังเปลี่ยนแปลงได้
+inevitable (adj) หลีกเลี่ยงไม่ได้ = unavoidable, inescapable
+prospect (n) โอกาสในอนาคต
+prospective (adj) เป็นไปได้ในอนาคต
+potential (adj) มีโอกาสเป็นไปได้ในอนาคต
+
+## หมวด X: ความถูกต้องและความจริง (Accuracy & Truth)
+accurate (adj) เที่ยงตรง แน่นอน แม่นยำ = precise, exact
+genuine (adj) จริงแท้ = authentic | Ant. artificial (ปลอม)
+artificial (adj) ปลอม สร้างขึ้นมา | Syn. synthetic, man-made, manufactured, fake
+deceive (v) โกง
+deception (n) การโกง
+deceptive (adj) ที่ทำให้เข้าใจผิด หลอกสายตา โกง
+lure (v) เย้ายวน ล่อลวง = tempt, allure, seduce, entice
+evidence (n) หลักฐาน = proof
+evident (adj) ชัดเจน แจ่มแจ้ง = obvious, apparent
+transparent (adj) โปร่งใส
+palpable (adj) สังเกตเห็นได้ชัดเจน = conspicuous, manifest
+vague (adj) คลุมเครือ ไม่ชัดเจน = indistinct, blurred, misty
+ambiguous (adj) กำกวม
+absurd (adj) น่าหัวเราะ น่าขำ เป็นเรื่องเปิ่น = ridiculous, nonsensical
+myth (n) ความเชื่อที่ผิด
+
+## หมวด Y: ความสามารถและคุณสมบัติ (Ability & Quality)
+capable (adj) มีความสามารถ (+ of)
+capability (n) ความสามารถ
+aptitude (n) ความสามารถ
+competent (adj) มีความสามารถ
+proficient (adj) ชำนาญ
+expertise (n) ความเชี่ยวชาญ
+specialty (n) อาหารจานเด็ด ความชำนาญ
+talent (n) พรสวรรค์
+gifted (adj) มีพรสวรรค์
+versatile (adj) มีความสามารถหลากหลาย
+dependable (adj) ไว้วางใจได้ น่าไว้ใจ
+undependable (adj) ไว้ใจไม่ได้
+reliable (adj) ไว้วางใจได้ = dependable, trustworthy
+consistent (adj) สม่ำเสมอ
+constant (adj) สม่ำเสมอ คงที่ = steady
+stable (adj/n) มั่นคง สม่ำเสมอ, คอกม้า
+stability (n) ความมั่นคง เสถียรภาพ
+sustainable (adj) ยั่งยืน
+sustainability (n) ความยั่งยืน
+durable (adj) ทนทาน
+endurance (n) ความคงทน ความทนทาน
+endure (v) อดทน ทนทาน
+invariable (adj) ไม่เปลี่ยนแปลง ไม่ผันแปร
+portable (adj) เคลื่อนย้ายได้ พกพาสะดวก = handy, compact
+tangible (adj) จับต้องได้ สัมผัสได้
+
+## หมวด Z: การเริ่มต้นและการสิ้นสุด (Beginning & Ending)
+commence (v) เริ่มต้น
+initiative (n) มาตรการแรกเริ่ม
+initiate (v) ริเริ่ม
+initiation (n) การริเริ่ม
+initial (adj) เริ่มแรก
+initial letter (n) ตัวอักษรแรกของคำ
+emerge (v) เกิดขึ้น ปรากฏขึ้น
+emergence (n) การเกิดขึ้น การปรากฏขึ้น
+terminate (v) ทำให้สิ้นสุด ทำแท้ง
+abolish (v) ล้มล้าง
+abolition (n) การล้มล้าง
+extinct (adj) สูญพันธุ์ = defunct, die out
+extinction (n) การสูญพันธุ์
+endangered (adj) ใกล้สูญพันธุ์
+remains (n) ซากศพ (เสียชีวิตนานแล้วหรือสภาพไม่ดี)
+funeral (n) งานศพ
+legacy (n) มรดกสืบทอด
+inherit (v) ได้รับมรดก
+inheritance (n) การได้รับมรดก มรดก
+will (n) พินัยกรรม
+
+## หมวด AA: การห้ามและการบังคับ (Prohibition & Compulsion)
+compulsory (adj) ที่เป็นการบังคับ = mandatory
+forbid (v) ห้าม (ช่อง 2 = forbade ช่อง 3 = forbidden)
+prohibit (v) ห้าม
+ban (v) ห้าม
+restrict (v) จำกัด
+curfew (n) เคอร์ฟิว
+
+## หมวด AB: การรวมและการแยก (Integration & Separation)
+incorporate (v) รวม บูรณาการ = integrate, fuse, combine
+integrate (v) บูรณาการ รวม
+integration (n) การบูรณาการ
+assemble (v) รวบรวม ประกอบ
+assembly (n) กลุ่มคน ชุมนุม
+combine (v) รวมกัน
+unite (v) รวมตัวกัน
+merge (v) ควบรวม
+isolate (v) แยกออกห่าง
+isolation (n) การแยกออกห่าง
+segregate (v) แยกตัว
+fragment (n) ชิ้นส่วนกระจัดกระจาย
+friction (n) การเสียดสี
+eliminate (v) กำจัด
+do away with (phrv) กำจัด = put an end to, get rid of
+expel (v) ขับไล่ เนรเทศ = deport, banish, expatriate
+expatriate, expat (n) คนที่ไม่ได้ทำงานในประเทศตัวเอง
+
+## หมวด AC: เครื่องมือและอุปกรณ์ (Tools & Equipment)
+instrument (n) เครื่องมือ อุปกรณ์
+instrumental (n) เพลงบรรเลง (ไม่มีเสียงร้อง)
+apparatus (n) เครื่องมือ อุปกรณ์
+device (n) อุปกรณ์
+utensil (n) เครื่องใช้
+
+## หมวด AD: วัตถุและสสาร (Objects & Substances)
+commodity (n) สินค้า
+effects (n) สิ่งของส่วนตัว = belongings
+furniture (n) เฟอร์นิเจอร์
+refurbished (adj) ตกแต่งใหม่
+residue (n) สารตกค้าง
+extract (n/v) สารสกัด, สกัด
+additive (n) สารผสมอาหาร
+fragrance (n) กลิ่นหอม
+
+## หมวด AE: ตำแหน่งและทิศทาง (Position & Direction)
+stationary (adj) หยุดนิ่งอยู่กับที่ ไม่เคลื่อนไหว
+motion (n) การเคลื่อนไหว
+altitude (n) ความสูง = height, stature
+visibility (n) ทัศนวิสัย
+vision (n) วิสัยทัศน์
+
+## หมวด AF: การศึกษาและการเรียนรู้ (Education & Learning)
+literacy (n) การรู้หนังสือ
+media literacy (n) การรู้เท่าทันสื่อ
+comprehend (v) เข้าใจ
+contemplate (v) ไตร่ตรอง
+rehearse (v) ฝึกซ้อมให้แม่น
+diligent (adj) ขยัน = industrious
+conscientious (adj) มีความอุตสาหะ
+prefect (n) ประธานนักเรียน หัวหน้านักเรียน
+
+## หมวด AG: คำศัพท์ที่มักสับสน (Confusing Words)
+persecution vs prosecution (n) persecution = การตามรังควาญ-กลั่นแกล้ง | prosecution = การฟ้องร้องดำเนินคดีอาญา
+economic vs economical (adj) economic = เกี่ยวกับเศรษฐกิจ | economical = ประหยัด
+stationary vs stationery (adj/n) stationary = หยุดนิ่งอยู่กับที่ | stationery = เครื่องเขียน
+complementary vs complimentary (adj) complementary = เสริม ซึ่งเติมเต็ม | complimentary = ที่เป็นคำชม ให้ฟรี
+altitude vs aptitude vs attitude (n) altitude = ความสูง | aptitude = ความสามารถ | attitude = ทัศนคติ (perspective, outlook)
+statue vs stature (n) statue = รูปปั้น | stature = ความสูง ชื่อเสียง
+principal vs principle (adj/n) principal = หลักๆ, ครูใหญ่ | principle = หลักการ
+desert vs dessert (v/n) desert (v) = ละทิ้ง (abandon), (n) ทะเลทราย | dessert = ของหวาน
+council vs counsel (n) council = สภา คณะกรรมการ | counsel = คำแนะนำ ทนายความ
+immigrate vs emigrate (v) immigrate = อพยพเข้า | emigrate = อพยพออก
+insure vs assure vs ensure (v) insure = ประกัน (รถ/ชีวิต) | assure = พูดให้สบายใจ | ensure = ทำให้มั่นใจ
+respectively vs respectful vs respectable (adv/adj) respectively = ตามลำดับ | respectful = แสดงความเคารพ | respectable = น่าเคารพ น่าเลื่อมใส
+
+## หมวด AH: อาชญากรรมและการลงโทษ (Crime & Punishment)
+arson (n) การวางเพลิง
+arsonist (n) มือวางเพลิง
+assassination (n) การลอบสังหาร
+assassinate (v) ลอบสังหาร
+fraud (n) การฉ้อโกง
+fraudulent (adj) ที่เป็นการฉ้อโกง
+bribery (n) การให้สินบน
+bribe (v/n) ติดสินบน, สินบน
+persecution (n) การข่มเหง
+prosecution (n) การฟ้องร้อง
+punishment (n) การลงโทษ
+penalty (n) บทลงโทษ
+capital punishment (n) โทษประหารชีวิต = death sentence
+fine (n) ค่าปรับ
+verdict (n) คำพิพากษา
+charge (n) ข้อหา
+arrest (v) จับกุม
+
+## หมวด AI: ธรรมชาติและปรากฏการณ์ธรรมชาติ (Nature & Natural Phenomena)
+catastrophe (n) ภัยพิบัติ = disaster, calamity
+landslide (n) ดินถล่ม
+inundate (v) น้ำท่วม = flood, deluge
+collapse (n) การพังทลาย
+habitat (n) ที่อยู่อาศัยของสัตว์
+endangered (adj) ใกล้สูญพันธุ์
+extinct (adj) สูญพันธุ์
+cultivate (v) เพาะปลูก
+harvest (v) เก็บเกี่ยว
+irrigation (n) การชลประทาน
+
+## หมวด AJ: วิทยาศาสตร์และการทดลอง (Science & Experiment)
+hypothesis (n) สมมติฐาน = assumption
+extract (n/v) สารสกัด, สกัด
+residue (n) สารตกค้าง
+additive (n) สารผสมอาหาร
+contaminate (v) ทำให้ปนเปื้อน = adulterate, stain, pollute
+phenomenon (n) ปรากฏการณ์ [pl. phenomena]
+phenomenal (adj) ที่เป็นปรากฏการณ์
+
+## หมวด AK: สถาบันและองค์กร (Institutions & Organizations)
+firm (n) บริษัท = company, corporation
+plant (n) โรงงานขนาดใหญ่
+association (n) สมาคม
+House of Representatives (n) สภาผู้แทนราษฎร
+moderator (n) ผู้ดำเนินรายการ
+
+## หมวด AL: การทำงานและอาชีพ (Work & Occupations)
+physician (n) แพทย์
+flight attendant (n) พนักงานต้อนรับบนเครื่องบิน
+attendant (n) ผู้ดูแล
+moderator (n) ผู้ดำเนินรายการ
+prefect (n) ประธานนักเรียน
+representative (n) ตัวแทน
+critic (n) นักวิจารณ์
+composer (n) นักประพันธ์
+manufacturer (n) ผู้ผลิต
+priest (n) นักบวช
+general (n) นายพล
+
+## หมวด AM: คำศัพท์ทั่วไป (Other Vocabulary)
+curse (n/v) คำสาป, สาปแช่ง
+curse word (n) คำหยาบ คำสบถ
+slither (v) เลื้อย (งู)
+
+## หมวด AN: สำนวนและวลีสำคัญ (Idioms & Expressions)
+out of order (idm) พัง ใช้งานไม่ได้ = out of service
+out of reach (idm) เกินเอื้อม
+out of the question (idm) เป็นไปไม่ได้ (ไม่ต้องถามเลย)
+out of the blue (idm) ไม่มีปี่ไม่มีขลุ่ย
+out of touch (idm) ขาดการติดต่อ
+out of control (idm) เกินที่จะควบคุมได้
+out of date (idm) ล้าสมัย พ้นสมัย
+out of the wood (idm) ปลอดภัย รอดพ้นจากอันตราย
+All's well that ends well (idm) จบลงด้วยดี
+apple of one's eye (idm) เป็นที่รัก
+go banana (idm) บ้า ประสาท เสียสติ
+go nuts (idm) โกรธมาก
+cost an arm and a leg, break the bank (idm) มีราคาแพงมาก
+rain cats and dogs (idm) ฝนตกหนักมาก (สำนวนเชยแล้ว)
+under the weather (idm) รู้สึกไม่สบาย
+over the moon, on cloud nine (idm) มีความสุขมาก รู้สึกสุขจนล้น
+cry over spilt milk (idm) เสียใจสิ่งที่เสียไปแล้ว แก้ไขไม่ได้แล้ว
+blow a fuse, hit the roof (idm) โกรธจัด โมโหจัด
+storm in a teacup (idm) เรื่องเล็กๆ ถูกทำให้กลายเป็นเรื่องใหญ่
+Every cloud has a silver lining (idm) ทุกปัญหามีด้านดีเสมอ
+a penny for one's thoughts (idm) อยากรู้ว่าคิดอะไรอยู่
+Money doesn't grow on trees (idm) เงินหายาก
+Let the cat out of the bag (idm) หลุดปากบอกความลับ
+hang (on) in there (idm) อดทนเข้าไว้นะ อย่ายอมแพ้นะ
+go with the flow (idm) ปล่อยจอย ชิวๆ จะเป็นยังไงก็เป็น
+play by the rules (idm) ทำตามกฎกติกา
+go Dutch (idm) ออกค่าอาหารเท่าๆ กัน (แชร์กันออก)
+pop the question (idm) ขอแต่งงาน
+tie the knot (idm) แต่งงาน
+ring a bell (idm) รู้สึกคุ้นๆ
+keep one's fingers crossed (idm) อวยพร เอาใจช่วยให้สำเร็จ
+make it (idm) ทำได้สำเร็จ ประสบความสำเร็จ
+Have a heart! (idm) ใจดีหน่อยสิ
+I could eat a horse (idm) หิวมาก
+take into account/consideration (idm) นำมาพิจารณา
+sit on the fence (idm) สองจิตสองใจ ไม่เลือก
+in a nutshell (idm) โดยสรุป โดยย่อ
+safe and sound (adj) ปลอดภัย
+jump to conclusion (idm) ด่วนสรุป
+by chance (idm) โดยบังเอิญ = by accident, accidentally
+mouth-watering (adj) ทำให้น้ำลายสอ น้ำลายไหล
+lucky escape (n) การรอดพ้นหรือหลบหนีได้อย่างหวุดหวิด
+rain check (n) ตั๋วที่ออกให้มาชมการแสดงทีหลัง (เพราะฝนตก)
+run the red (idm) ฝ่าไฟแดง
+
+## หมวด AO: Phrasal Verbs
+put away (phrv) เก็บของเข้าที่
+put out (phrv) ดับไฟ = extinguish, quench
+put through (phrv) โอนสาย (โทรศัพท์)
+put up with (phrv) อดทน
+put up (phrv) ให้ที่พัก จัดหาที่พักให้
+put across (phrv) สื่อสารให้เข้าใจ = get across
+put down (phrv) ดูถูก = look down (แต่ let down คือ ทำให้รู้สึกแย่)
+put on (phrv) สวมใส่
+put aside (phrv) สำรองไว้
+take after (phrv) ถอดแบบ เหมือน = resemble
+take turn (phrv) ผลัดกัน สลับกัน = alternate
+take up (phrv) เริ่มทำกิจกรรมใหม่ๆ
+take off (phrv) ถอดรองเท้า-เสื้อผ้า เครื่องบินขึ้น
+take side (phrv) เข้าข้าง
+take place (phrv) เกิดขึ้น
+take the place of (phrv) แทนที่ = replace, substitute
+break up (with) (phrv) เลิกกัน
+break into (phrv) พังเข้าไป
+break down (phrv) พัง (ข้าวของเครื่องใช้) สติแตก ประสาทเสีย
+break away (phrv) หนีจากการควบคุม
+break in (phrv) พูดแทรก
+break out (phrv) เกิดขึ้น อุบัติขึ้น
+comply with (phrv) ปฏิบัติตาม ทำตาม = abide by, conform to
+attend to (phrv) ใส่ใจ สนใจ ดูแล
+do away with (phrv) กำจัด = put an end to, get rid of
+turn to (phrv) หันไปหา หันไปพึ่ง = resort to
+preside over (phrv) เป็นประธาน = chair
+a must (n) สิ่งที่ต้อง... (The item is a must-have.)
+face / be faced with (phrv) เผชิญหน้า
+in line with (prep) เพื่อให้สอดคล้องกับ = in accordance with
+  </script>
+
+  <script>
+    // ==============================
+    // Phase Mapping (6-Phase Study Plan)
+    // ==============================
+    const PHASE_MAP = {
+      AG: 'PHASE_1', AO: 'PHASE_1', AN: 'PHASE_1',
+      A: 'PHASE_2', B: 'PHASE_2', C: 'PHASE_2', F: 'PHASE_2',
+      D: 'PHASE_3', E: 'PHASE_3', K: 'PHASE_3', AH: 'PHASE_3', AI: 'PHASE_3', T: 'PHASE_3',
+      G: 'PHASE_4', H: 'PHASE_4', I: 'PHASE_4', J: 'PHASE_4', M: 'PHASE_4', AJ: 'PHASE_4', W: 'PHASE_4', X: 'PHASE_4',
+      // Everything else maps to PHASE_5
+    };
+
+    const STORAGE_KEY_PROGRESS = 'tu_vocab_1149_progress_v2';
+    const STORAGE_KEY_THEME = 'tu_vocab_1149_theme';
+
+    // Parse compact text format into structured flashcard objects
+    function parseVocabText(rawText) {
+      const lines = rawText.split(/\r?\n/);
+      const cards = [];
+      const categories = [];
+      let currentCat = 'OTHER';
+      let currentCatName = 'Other';
+      let counter = 0;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line || line === '---' || line.startsWith('# 1149')) continue;
+
+        // Match category header e.g., "## หมวด A: ..." or "## 📚 หมวด A: ..."
+        const catMatch = line.match(/^##+\s*.*?หมวด\s+([A-Z]{1,2}):\s*(.+)$/);
+        if (catMatch) {
+          currentCat = catMatch[1];
+          currentCatName = `${currentCat}: ${catMatch[2].trim()}`;
+          if (!categories.find(c => c.code === currentCat)) {
+            categories.push({ code: currentCat, name: currentCatName });
+          }
+          continue;
+        }
+
+        // Skip sub-headings or markdown bold labels
+        if (line.startsWith('#') || line.startsWith('**')) continue;
+
+        counter++;
+        let word = line;
+        let pos = '';
+        let meaning = '';
+        let note = '';
+
+        // Extract optional "| Syn. ..." or "| Ant. ..." note
+        let mainPart = line;
+        const pipeIdx = line.indexOf('|');
+        if (pipeIdx !== -1) {
+          mainPart = line.slice(0, pipeIdx).trim();
+          note = line.slice(pipeIdx + 1).trim();
+        }
+
+        // Match "word (pos) meaning"
+        const entryMatch = mainPart.match(/^(.+?)\s+\(([a-zA-Z0-9\/\s,]+)\)\s+(.+)$/);
+        if (entryMatch) {
+          word = entryMatch[1].trim();
+          pos = entryMatch[2].trim();
+          meaning = entryMatch[3].trim();
+        } else {
+          // Fallback: split on first Thai character
+          const thaiIdx = mainPart.search(/[\u0E00-\u0E7F]/);
+          if (thaiIdx > 0) {
+            word = mainPart.slice(0, thaiIdx).trim();
+            meaning = mainPart.slice(thaiIdx).trim();
+          } else {
+            continue;
+          }
+        }
+
+        const phase = PHASE_MAP[currentCat] || 'PHASE_5';
+        cards.push({
+          id: `${currentCat.toLowerCase()}_${counter}_${word.slice(0, 10).replace(/\W/g, '')}`,
+          phase,
+          cat: currentCat,
+          catName: currentCatName,
+          word,
+          pos: pos || 'vocab',
+          meaning,
+          note,
+        });
+      }
+
+      return { cards, categories };
+    }
+
+    // ==============================
+    // App State
+    // ==============================
+    let { cards: vocabData, categories: catList } = parseVocabText(
+      document.getElementById('rawVocabData').textContent
+    );
+    let progress = loadProgress(); // { [id]: 'mastered' | 'review' }
+    let selectedDeck = 'PHASE_1';
+    let selectedStatus = 'ALL';
+    let activeCards = [];
+    let currentIndex = 0;
+    let isFlipped = false;
+
+    // DOM Elements
+    const elDeckSelect = document.getElementById('deckSelect');
+    const elCatOptGroup = document.getElementById('catOptGroup');
+    const elStatusSelect = document.getElementById('statusSelect');
+    const elBtnImport = document.getElementById('btnImport');
+    const elTxtFileInput = document.getElementById('txtFileInput');
+    const elBtnShuffle = document.getElementById('btnShuffle');
+    const elBtnTheme = document.getElementById('btnTheme');
+    const elBtnResetModal = document.getElementById('btnResetModal');
+    const elResetModal = document.getElementById('resetModal');
+    const elBtnCancelReset = document.getElementById('btnCancelReset');
+    const elBtnConfirmReset = document.getElementById('btnConfirmReset');
+    const elToast = document.getElementById('toast');
+
+    const elCardStage = document.getElementById('cardStage');
+    const elEmptyState = document.getElementById('emptyState');
+    const elBtnResetFilters = document.getElementById('btnResetFilters');
+
+    const elFlashcard = document.getElementById('flashcard');
+    const elCardCounter = document.getElementById('cardCounter');
+    const elCardStatusBadge = document.getElementById('cardStatusBadge');
+    const elFrontCategory = document.getElementById('frontCategory');
+    const elFrontPos = document.getElementById('frontPos');
+    const elFrontWord = document.getElementById('frontWord');
+    const elBackCategory = document.getElementById('backCategory');
+    const elBackWordMini = document.getElementById('backWordMini');
+    const elBackMeaning = document.getElementById('backMeaning');
+    const elBackNoteBox = document.getElementById('backNoteBox');
+    const elBackNote = document.getElementById('backNote');
+
+    const elBtnPrev = document.getElementById('btnPrev');
+    const elBtnNext = document.getElementById('btnNext');
+    const elBtnFlip = document.getElementById('btnFlip');
+    const elBtnRateReview = document.getElementById('btnRateReview');
+    const elBtnRateMastered = document.getElementById('btnRateMastered');
+
+    const elStatMastered = document.getElementById('statMastered');
+    const elStatReview = document.getElementById('statReview');
+    const elStatNew = document.getElementById('statNew');
+    const elStatTotal = document.getElementById('statTotal');
+    const elStatPercent = document.getElementById('statPercent');
+    const elBarMastered = document.getElementById('barMastered');
+    const elBarReview = document.getElementById('barReview');
+
+    // Helpers
+    function showToast(msg) {
+      elToast.textContent = msg;
+      elToast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => elToast.classList.add('hidden'), 2600);
+    }
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PROGRESS);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PROGRESS, JSON.stringify(progress));
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_THEME);
+        if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(STORAGE_KEY_THEME, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function populateCategoryDropdown() {
+      elCatOptGroup.innerHTML = '';
+      catList.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.code;
+        opt.textContent = `หมวด ${c.name}`;
+        elCatOptGroup.appendChild(opt);
+      });
+    }
+
+    function getDeckBaseCards(deckKey) {
+      if (deckKey === 'ALL') return [...vocabData];
+      if (deckKey === 'PHASE_6') return vocabData.filter(c => progress[c.id] === 'review');
+      if (deckKey.startsWith('PHASE_')) return vocabData.filter(c => c.phase === deckKey);
+      return vocabData.filter(c => c.cat === deckKey);
+    }
+
+    function buildActiveCards(preserveIndex = false) {
+      const base = getDeckBaseCards(selectedDeck);
+      const filtered = base.filter(c => {
+        if (selectedStatus === 'ALL') return true;
+        const st = progress[c.id] || 'new';
+        return st === selectedStatus;
+      });
+
+      activeCards = filtered;
+      if (!preserveIndex || currentIndex >= activeCards.length) {
+        currentIndex = 0;
+      }
+      updateStats(selectedDeck === 'PHASE_6' ? vocabData : base);
+      renderCard();
+    }
+
+    function updateStats(baseCards) {
+      const total = baseCards.length || 1;
+      let mastered = 0;
+      let review = 0;
+      baseCards.forEach(c => {
+        if (progress[c.id] === 'mastered') mastered++;
+        else if (progress[c.id] === 'review') review++;
+      });
+      const unseen = baseCards.length - mastered - review;
+      const pct = Math.round((mastered / total) * 100);
+
+      elStatMastered.textContent = mastered;
+      elStatReview.textContent = review;
+      elStatNew.textContent = unseen;
+      elStatTotal.textContent = baseCards.length;
+      elStatPercent.textContent = `${pct}%`;
+
+      elBarMastered.style.width = `${(mastered / total) * 100}%`;
+      elBarReview.style.width = `${(review / total) * 100}%`;
+    }
+
+    function renderCard() {
+      isFlipped = false;
+      elFlashcard.classList.remove('is-flipped');
+
+      if (activeCards.length === 0) {
+        elCardStage.classList.add('hidden');
+        elEmptyState.classList.remove('hidden');
+        return;
+      }
+
+      elCardStage.classList.remove('hidden');
+      elEmptyState.classList.add('hidden');
+
+      const card = activeCards[currentIndex];
+      elCardCounter.textContent = `การ์ดที่ ${currentIndex + 1} / ${activeCards.length}`;
+
+      elFrontCategory.textContent = card.catName;
+      elFrontPos.textContent = card.pos;
+      elFrontWord.textContent = card.word;
+
+      elBackCategory.textContent = card.catName;
+      elBackWordMini.textContent = card.word;
+      elBackMeaning.textContent = card.meaning;
+
+      if (card.note) {
+        elBackNote.textContent = card.note;
+        elBackNoteBox.classList.remove('hidden');
+      } else {
+        elBackNoteBox.classList.add('hidden');
+      }
+
+      const status = progress[card.id];
+      if (status === 'mastered') {
+        elCardStatusBadge.textContent = '✓ จำได้แล้ว';
+        elCardStatusBadge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-semibold';
+      } else if (status === 'review') {
+        elCardStatusBadge.textContent = '! ยังไม่แม่น';
+        elCardStatusBadge.className = 'px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-semibold';
+      } else {
+        elCardStatusBadge.textContent = 'ใหม่';
+        elCardStatusBadge.className = 'px-2.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-semibold';
+      }
+    }
+
+    function flipCard() {
+      if (activeCards.length === 0) return;
+      isFlipped = !isFlipped;
+      elFlashcard.classList.toggle('is-flipped', isFlipped);
+    }
+
+    function goNext() {
+      if (activeCards.length === 0) return;
+      currentIndex = (currentIndex + 1) % activeCards.length;
+      renderCard();
+    }
+
+    function goPrev() {
+      if (activeCards.length === 0) return;
+      currentIndex = (currentIndex - 1 + activeCards.length) % activeCards.length;
+      renderCard();
+    }
+
+    function rateCurrent(status) {
+      if (activeCards.length === 0) return;
+      const card = activeCards[currentIndex];
+      progress[card.id] = status;
+      saveProgress();
+
+      const shouldRemoveFromView =
+        (selectedDeck === 'PHASE_6' && status === 'mastered') ||
+        (selectedStatus !== 'ALL' && selectedStatus !== status);
+
+      updateStats(selectedDeck === 'PHASE_6' ? vocabData : getDeckBaseCards(selectedDeck));
+
+      if (shouldRemoveFromView) {
+        activeCards.splice(currentIndex, 1);
+        if (currentIndex >= activeCards.length) {
+          currentIndex = Math.max(0, activeCards.length - 1);
+        }
+        renderCard();
+      } else {
+        goNext();
+      }
+    }
+
+    function shuffleCards() {
+      for (let i = activeCards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeCards[i], activeCards[j]] = [activeCards[j], activeCards[i]];
+      }
+      currentIndex = 0;
+      renderCard();
+      showToast('สุ่มลำดับการ์ดเรียบร้อยแล้ว');
+    }
+
+    // Event Listeners
+    elDeckSelect.addEventListener('change', (e) => {
+      selectedDeck = e.target.value;
+      buildActiveCards(false);
+    });
+    elStatusSelect.addEventListener('change', (e) => {
+      selectedStatus = e.target.value;
+      buildActiveCards(false);
+    });
+    elBtnResetFilters.addEventListener('click', () => {
+      selectedStatus = 'ALL';
+      elStatusSelect.value = 'ALL';
+      if (selectedDeck === 'PHASE_6') {
+        selectedDeck = 'ALL';
+        elDeckSelect.value = 'ALL';
+      }
+      buildActiveCards(false);
+    });
+
+    elBtnTheme.addEventListener('click', toggleTheme);
+    elBtnShuffle.addEventListener('click', shuffleCards);
+    elFlashcard.addEventListener('click', flipCard);
+    elBtnFlip.addEventListener('click', flipCard);
+    elBtnNext.addEventListener('click', goNext);
+    elBtnPrev.addEventListener('click', goPrev);
+    elBtnRateReview.addEventListener('click', () => rateCurrent('review'));
+    elBtnRateMastered.addEventListener('click', () => rateCurrent('mastered'));
+
+    // Import .txt
+    elBtnImport.addEventListener('click', () => elTxtFileInput.click());
+    elTxtFileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        const parsed = parseVocabText(evt.target.result);
+        if (parsed.cards.length > 0) {
+          vocabData = parsed.cards;
+          catList = parsed.categories;
+          populateCategoryDropdown();
+          selectedDeck = 'ALL';
+          elDeckSelect.value = 'ALL';
+          selectedStatus = 'ALL';
+          elStatusSelect.value = 'ALL';
+          buildActiveCards(false);
+          showToast(`นำเข้าสำเร็จ ${parsed.cards.length} คำ (${parsed.categories.length} หมวด)`);
+        } else {
+          showToast('ไม่พบรูปแบบคำศัพท์ที่รองรับในไฟล์นี้');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+      e.target.value = '';
+    });
+
+    // Reset Modal
+    elBtnResetModal.addEventListener('click', () => elResetModal.classList.remove('hidden'));
+    elBtnCancelReset.addEventListener('click', () => elResetModal.classList.add('hidden'));
+    elBtnConfirmReset.addEventListener('click', () => {
+      progress = {};
+      saveProgress();
+      elResetModal.classList.add('hidden');
+      buildActiveCards(false);
+      showToast('รีเซ็ตความคืบหน้าเรียบร้อยแล้ว');
+    });
+    elResetModal.addEventListener('click', (e) => {
+      if (e.target === elResetModal) elResetModal.classList.add('hidden');
+    });
+
+    // Keyboard Shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (!elResetModal.classList.contains('hidden')) return;
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        flipCard();
+      } else if (e.code === 'ArrowRight') {
+        goNext();
+      } else if (e.code === 'ArrowLeft') {
+        goPrev();
+      } else if (e.key === '1') {
+        rateCurrent('review');
+      } else if (e.key === '2') {
+        rateCurrent('mastered');
+      }
+    });
+
+    // Initialize App
+    initTheme();
+    populateCategoryDropdown();
+    buildActiveCards(false);
+  </script>
+</body>
+</html>
